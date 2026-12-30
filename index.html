@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelMarket | Hardware & Periféricos Pro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra de navegación superior -->
+  <header class="navbar">
+    <div class="logo">Pixel<span>Market</span></div>
+    
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="Buscar teclados, ratones, audio...">
+    </div>
+
+    <button id="cart-toggle" class="cart-btn">
+      🛒 Carrito (<span id="cart-count">0</span>)
+    </button>
+  </header>
+
+  <!-- Sección principal (Hero Banner) -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">NUEVA COLECCIÓN 2026</span>
+      <h1>Equipa tu Setup al siguiente nivel</h1>
+      <p>Periféricos de alto rendimiento, audio de estudio y accesorios diseñados para precisión absoluta.</p>
+    </div>
+  </section>
+
+  <!-- Contenido Principal -->
+  <main class="container">
+    <!-- Barra de herramientas avanzada: Categorías + Slider de Precio + Ordenamiento -->
+    <div class="toolbar">
+      <div class="filters" id="category-filters">
+        <button class="filter-btn active" data-category="all">Todos</button>
+        <button class="filter-btn" data-category="perifericos">Periféricos</button>
+        <button class="filter-btn" data-category="audio">Audio</button>
+        <button class="filter-btn" data-category="accesorios">Accesorios</button>
+      </div>
+
+      <div class="toolbar-controls">
+        <!-- Slider de Rango de Precios -->
+        <div class="price-filter">
+          <label for="price-range">Máx: $<span id="price-output">2000</span></label>
+          <input type="range" id="price-range" min="300" max="2000" step="50" value="2000">
+        </div>
+
+        <!-- Selector de Orden -->
+        <div class="sort-box">
+          <select id="sort-select">
+            <option value="default">Destacados</option>
+            <option value="price-asc">Precio: Menor a Mayor</option>
+            <option value="price-desc">Precio: Mayor a Menor</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cuadrícula de productos -->
+    <section class="products-grid" id="products-container"></section>
+  </main>
+
+  <!-- Fondo oscuro general para modales y carrito -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Panel lateral del Carrito -->
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h2>Tu Carrito</h2>
+      <button id="close-cart" class="close-btn">&times;</button>
+    </div>
+    
+    <div class="cart-items" id="cart-items"></div>
+
+    <div class="cart-footer">
+      <!-- Sistema de Cupones -->
+      <div class="coupon-box">
+        <input type="text" id="coupon-input" placeholder="Cupón (ej. FREELANCE10)">
+        <button id="apply-coupon-btn">Aplicar</button>
+      </div>
+      <div id="coupon-message" class="coupon-msg"></div>
+
+      <div class="cart-summary">
+        <span>Subtotal:</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <div class="cart-summary" id="discount-row" style="display: none;">
+        <span>Descuento:</span>
+        <span id="cart-discount" style="color: var(--success-color);">-$0.00</span>
+      </div>
+      <div class="cart-summary">
+        <span>Envío:</span>
+        <span class="free-shipping">GRATIS</span>
+      </div>
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cart-total-price">$0.00</span>
+      </div>
+      <button id="checkout-btn" class="checkout-btn">Proceder al Pago</button>
+    </div>
+  </aside>
+
+  <!-- Modal de Detalle / Vista Rápida de Producto -->
+  <div class="modal" id="product-modal">
+    <button class="close-modal-btn" id="close-product-modal">&times;</button>
+    <div class="modal-content" id="modal-product-details">
+      <!-- Se inyecta dinámicamente -->
+    </div>
+  </div>
+
+  <!-- Modal de Pasarela de Pago (Checkout) -->
+  <div class="modal checkout-modal" id="checkout-modal">
+    <div class="checkout-header">
+      <h2>Finalizar Compra</h2>
+      <button class="close-modal-btn" id="close-checkout-modal">&times;</button>
+    </div>
+    <form id="checkout-form" class="checkout-form">
+      <div class="form-group">
+        <label>Nombre Completo</label>
+        <input type="text" required placeholder>
+      </div>
+      <div class="form-group">
+        <label>Correo Electrónico</label>
+        <input type="email" required placeholder>
+      </div>
+      <div class="form-group">
+        <label>Dirección de Envío</label>
+        <input type="text" required placeholder>
+      </div>
+      <div class="form-group">
+        <label>Número de Tarjeta </label>
+        <input type="text" required placeholder="4242 •••• •••• 4242" maxlength="19">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Expiración</label>
+          <input type="text" required placeholder="MM/AA" maxlength="5">
+        </div>
+        <div class="form-group">
+          <label>CVV</label>
+          <input type="password" required placeholder="123" maxlength="4">
+        </div>
+      </div>
+      <button type="submit" class="checkout-submit-btn">Pagar Ahora</button>
+    </form>
+  </div>
+
+  <!-- Contenedor para notificaciones Toast -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Pie de página profesional -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="logo">Pixel<span>Market</span></div>
+        <p>Tu tienda de confianza en hardware y periféricos de alto rendimiento.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Categorías</h4>
+        <ul>
+          <li>Teclados Mecánicos</li>
+          <li>Ratones Gaming</li>
+          <li>Audio & Streaming</li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Soporte</h4>
+        <ul>
+          <li>Garantía de 2 años</li>
+          <li>Envíos a todo el país</li>
+          <li>Contacto</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 PixelMarket. Proyecto de portafolio avanzado desarrollado por Edgar.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
